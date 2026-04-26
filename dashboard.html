@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ダッシュボード - 訪問歯科記録システム</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-small">
+                    <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
+                        <circle cx="24" cy="24" r="22" fill="white" opacity="0.2"/>
+                        <circle cx="24" cy="24" r="18" fill="white" opacity="0.9"/>
+                        <circle cx="24" cy="24" r="14" fill="#0EA5E9"/>
+                        <path d="M28 22H26V20C26 18.895 25.105 18 24 18C22.895 18 22 18.895 22 20V22H20C18.895 22 18 22.895 18 24C18 25.105 18.895 26 20 26H22V28C22 29.105 22.895 30 24 30C25.105 30 26 29.105 26 28V26H28C29.105 26 30 25.105 30 24C30 22.895 29.105 22 28 22Z" fill="white"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h2>訪問歯科記録</h2>
+                    <span class="logo-subtitle">Dental Visit System</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item active">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    </span>
+                    <span>ダッシュボード</span>
+                </a>
+                <a href="patients.html" class="nav-item">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </span>
+                    <span>患者管理</span>
+                </a>
+                <a href="visits.html" class="nav-item">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    </span>
+                    <span>訪問記録</span>
+                </a>
+                <a href="billing.html" class="nav-item">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    </span>
+                    <span>算定管理</span>
+                </a>
+                <a href="schedule.html" class="nav-item">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    </span>
+                    <span>スケジュール</span>
+                </a>
+                <a href="reports.html" class="nav-item">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    </span>
+                    <span>レポート</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 6v6m5.2-13.2l-4.2 4.2m0 6l4.2 4.2M23 12h-6m-6 0H1m18.2 5.2l-4.2-4.2m-6 0l-4.2 4.2"/></svg>
+                    </span>
+                    <span>設定</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">山</div>
+                    <div class="user-details">
+                        <div class="user-name" id="user-name">山田 太郎</div>
+                        <div class="user-clinic" id="user-clinic">さくら歯科医院</div>
+                    </div>
+                </div>
+                <button class="btn-logout" id="logout-btn">ログアウト</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="page-header">
+                <div class="header-content">
+                    <h1>ダッシュボード</h1>
+                    <p class="page-subtitle">本日の概要と最近の活動</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="refresh-btn">
+                        <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                        更新
+                    </button>
+                    <button class="btn btn-primary" id="new-visit-btn">
+                        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        新規訪問記録
+                    </button>
+                </div>
+            </header>
+
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">登録患者数</div>
+                        <div class="stat-value" id="total-patients">0</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">今月の訪問数</div>
+                        <div class="stat-value" id="monthly-visits">0</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">今月の算定額</div>
+                        <div class="stat-value" id="monthly-billing">¥0</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">本日の予定</div>
+                        <div class="stat-value" id="today-schedule">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <section class="card">
+                    <div class="card-header">
+                        <h2>本日の訪問予定</h2>
+                        <a href="schedule.html" class="link">すべて見る →</a>
+                    </div>
+                    <div class="card-body">
+                        <div id="today-appointments" class="appointment-list">
+                            <div class="empty-state">
+                                <p>本日の予定はありません</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <div class="card-header">
+                        <h2>最近の訪問記録</h2>
+                        <a href="visits.html" class="link">すべて見る →</a>
+                    </div>
+                    <div class="card-body">
+                        <div id="recent-visits" class="visit-list">
+                            <div class="empty-state">
+                                <p>訪問記録がありません</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <section class="card">
+                <div class="card-header">
+                    <h2>月次統計</h2>
+                    <select class="select-month" id="stats-month">
+                        <option value="current">今月</option>
+                        <option value="last">先月</option>
+                    </select>
+                </div>
+                <div class="card-body">
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-item-label">訪問回数</div>
+                            <div class="stat-item-value" id="stat-visits">0回</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-item-label">新規患者</div>
+                            <div class="stat-item-value" id="stat-new-patients">0名</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-item-label">平均訪問時間</div>
+                            <div class="stat-item-value" id="stat-avg-time">0分</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-item-label">算定完了率</div>
+                            <div class="stat-item-value" id="stat-billing-rate">0%</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="scripts/common.js"></script>
+    <script src="scripts/dashboard.js"></script>
+</body>
+</html>

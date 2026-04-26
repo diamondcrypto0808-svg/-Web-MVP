@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>レポート - 訪問歯科記録システム</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-small">
+                    <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
+                        <circle cx="24" cy="24" r="22" fill="white" opacity="0.2"/>
+                        <circle cx="24" cy="24" r="18" fill="white" opacity="0.9"/>
+                        <circle cx="24" cy="24" r="14" fill="#0EA5E9"/>
+                        <path d="M28 22H26V20C26 18.895 25.105 18 24 18C22.895 18 22 18.895 22 20V22H20C18.895 22 18 22.895 18 24C18 25.105 18.895 26 20 26H22V28C22 29.105 22.895 30 24 30C25.105 30 26 29.105 26 28V26H28C29.105 26 30 25.105 30 24C30 22.895 29.105 22 28 22Z" fill="white"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h2>訪問歯科記録</h2>
+                    <span class="logo-subtitle">Dental Visit System</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    </span>
+                    <span>ダッシュボード</span>
+                </a>
+                <a href="patients.html" class="nav-item">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </span>
+                    <span>患者管理</span>
+                </a>
+                <a href="visits.html" class="nav-item">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    </span>
+                    <span>訪問記録</span>
+                </a>
+                <a href="billing.html" class="nav-item">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    </span>
+                    <span>算定管理</span>
+                </a>
+                <a href="schedule.html" class="nav-item">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    </span>
+                    <span>スケジュール</span>
+                </a>
+                <a href="reports.html" class="nav-item active">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    </span>
+                    <span>レポート</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 6v6m5.2-13.2l-4.2 4.2m0 6l4.2 4.2M23 12h-6m-6 0H1m18.2 5.2l-4.2-4.2m-6 0l-4.2 4.2"/></svg>
+                    </span>
+                    <span>設定</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">山</div>
+                    <div class="user-details">
+                        <div class="user-name" id="user-name">山田 太郎</div>
+                        <div class="user-clinic" id="user-clinic">さくら歯科医院</div>
+                    </div>
+                </div>
+                <button class="btn-logout" id="logout-btn">ログアウト</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="page-header">
+                <div class="header-content">
+                    <h1>レポート</h1>
+                    <p class="page-subtitle">統計データと分析</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="export-report-btn">
+                        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        PDFエクスポート
+                    </button>
+                </div>
+            </header>
+
+            <div class="report-filters">
+                <div class="filter-group">
+                    <label>期間:</label>
+                    <input type="date" id="report-start-date" class="filter-input">
+                    <span>〜</span>
+                    <input type="date" id="report-end-date" class="filter-input">
+                    <button class="btn btn-primary" id="generate-report-btn">レポート生成</button>
+                </div>
+            </div>
+
+            <div class="report-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>訪問実績</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <canvas id="visits-chart"></canvas>
+                        </div>
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <span class="legend-color blue"></span>
+                                <span>訪問回数</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>算定額推移</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <canvas id="billing-chart"></canvas>
+                        </div>
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <span class="legend-color green"></span>
+                                <span>算定額</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>患者別統計</h2>
+                </div>
+                <div class="card-body">
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>患者名</th>
+                                    <th>訪問回数</th>
+                                    <th>最終訪問日</th>
+                                    <th>総算定額</th>
+                                    <th>平均訪問時間</th>
+                                </tr>
+                            </thead>
+                            <tbody id="patient-stats-body">
+                                <tr>
+                                    <td colspan="5" class="empty-state">
+                                        <p>データがありません</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="report-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>診療内容別集計</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="stats-list" id="treatment-stats">
+                            <div class="empty-state">
+                                <p>データがありません</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>月次サマリー</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="summary-stats">
+                            <div class="summary-row">
+                                <span class="summary-label">総訪問回数:</span>
+                                <span class="summary-value" id="summary-visits">0回</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-label">総算定額:</span>
+                                <span class="summary-value" id="summary-billing">¥0</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-label">平均訪問時間:</span>
+                                <span class="summary-value" id="summary-avg-time">0分</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-label">新規患者数:</span>
+                                <span class="summary-value" id="summary-new-patients">0名</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="scripts/common.js"></script>
+    <script src="scripts/reports.js"></script>
+</body>
+</html>

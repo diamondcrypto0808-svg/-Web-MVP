@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>算定管理 - 訪問歯科記録システム</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-small">
+                    <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
+                        <circle cx="24" cy="24" r="22" fill="white" opacity="0.2"/>
+                        <circle cx="24" cy="24" r="18" fill="white" opacity="0.9"/>
+                        <circle cx="24" cy="24" r="14" fill="#0EA5E9"/>
+                        <path d="M28 22H26V20C26 18.895 25.105 18 24 18C22.895 18 22 18.895 22 20V22H20C18.895 22 18 22.895 18 24C18 25.105 18.895 26 20 26H22V28C22 29.105 22.895 30 24 30C25.105 30 26 29.105 26 28V26H28C29.105 26 30 25.105 30 24C30 22.895 29.105 22 28 22Z" fill="white"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h2>訪問歯科記録</h2>
+                    <span class="logo-subtitle">Dental Visit System</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    </span>
+                    <span>ダッシュボード</span>
+                </a>
+                <a href="patients.html" class="nav-item">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </span>
+                    <span>患者管理</span>
+                </a>
+                <a href="visits.html" class="nav-item">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    </span>
+                    <span>訪問記録</span>
+                </a>
+                <a href="billing.html" class="nav-item active">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    </span>
+                    <span>算定管理</span>
+                </a>
+                <a href="schedule.html" class="nav-item">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    </span>
+                    <span>スケジュール</span>
+                </a>
+                <a href="reports.html" class="nav-item">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    </span>
+                    <span>レポート</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 6v6m5.2-13.2l-4.2 4.2m0 6l4.2 4.2M23 12h-6m-6 0H1m18.2 5.2l-4.2-4.2m-6 0l-4.2 4.2"/></svg>
+                    </span>
+                    <span>設定</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">山</div>
+                    <div class="user-details">
+                        <div class="user-name" id="user-name">山田 太郎</div>
+                        <div class="user-clinic" id="user-clinic">さくら歯科医院</div>
+                    </div>
+                </div>
+                <button class="btn-logout" id="logout-btn">ログアウト</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="page-header">
+                <div class="header-content">
+                    <h1>算定管理</h1>
+                    <p class="page-subtitle">診療報酬の算定と請求管理</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="export-billing-btn">
+                        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        レセプト出力
+                    </button>
+                    <button class="btn btn-primary" id="add-billing-btn">
+                        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        新規算定
+                    </button>
+                </div>
+            </header>
+
+            <div class="billing-summary">
+                <div class="summary-card">
+                    <div class="summary-label">今月の算定総額</div>
+                    <div class="summary-value" id="total-amount">¥0</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-label">請求済み</div>
+                    <div class="summary-value green" id="billed-amount">¥0</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-label">未請求</div>
+                    <div class="summary-value orange" id="unbilled-amount">¥0</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-label">算定件数</div>
+                    <div class="summary-value" id="billing-count">0件</div>
+                </div>
+            </div>
+
+            <div class="filter-bar">
+                <div class="search-box">
+                    <input type="text" id="search-billing" placeholder="患者名、算定コードで検索...">
+                    <span class="search-icon">
+                        <svg viewBox="0 0 24 24" style="width: 18px; height: 18px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                    </span>
+                </div>
+                <div class="filter-group">
+                    <input type="month" id="filter-month" class="filter-input">
+                    <select id="filter-status" class="filter-select">
+                        <option value="all">すべて</option>
+                        <option value="pending">未請求</option>
+                        <option value="billed">請求済み</option>
+                        <option value="paid">入金済み</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>算定日</th>
+                                <th>患者名</th>
+                                <th>診療内容</th>
+                                <th>算定コード</th>
+                                <th>点数</th>
+                                <th>金額</th>
+                                <th>ステータス</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="billing-table-body">
+                            <tr>
+                                <td colspan="8" class="empty-state">
+                                    <p>算定データがありません</p>
+                                    <button class="btn btn-primary" id="add-first-billing">最初の算定を登録</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal" id="billing-modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2 id="billing-modal-title">新規算定登録</h2>
+                <button class="modal-close" id="close-billing-modal">&times;</button>
+            </div>
+            <form id="billing-form" class="modal-body">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="billing-patient">患者 <span class="required">*</span></label>
+                        <select id="billing-patient" required>
+                            <option value="">患者を選択</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="billing-date">算定日 <span class="required">*</span></label>
+                        <input type="date" id="billing-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="billing-visit">訪問記録</label>
+                        <select id="billing-visit">
+                            <option value="">訪問記録を選択（任意）</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="billing-category">算定区分 <span class="required">*</span></label>
+                        <select id="billing-category" required>
+                            <option value="">選択してください</option>
+                            <option value="initial">初診料</option>
+                            <option value="revisit">再診料</option>
+                            <option value="home-visit">在宅患者訪問診療料</option>
+                            <option value="treatment">処置料</option>
+                            <option value="guidance">指導管理料</option>
+                            <option value="other">その他</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="billing-code">算定コード <span class="required">*</span></label>
+                        <input type="text" id="billing-code" required placeholder="例: C000">
+                    </div>
+                    <div class="form-group">
+                        <label for="billing-points">点数 <span class="required">*</span></label>
+                        <input type="number" id="billing-points" required min="0" placeholder="例: 282">
+                    </div>
+                    <div class="form-group">
+                        <label for="billing-quantity">回数</label>
+                        <input type="number" id="billing-quantity" value="1" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="billing-amount">金額（円）</label>
+                        <input type="number" id="billing-amount" readonly>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="billing-description">診療内容 <span class="required">*</span></label>
+                        <textarea id="billing-description" rows="3" required placeholder="実施した診療内容..."></textarea>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="billing-notes">備考</label>
+                        <textarea id="billing-notes" rows="2" placeholder="特記事項..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="billing-status">ステータス</label>
+                        <select id="billing-status">
+                            <option value="pending">未請求</option>
+                            <option value="billed">請求済み</option>
+                            <option value="paid">入金済み</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancel-billing-btn">キャンセル</button>
+                    <button type="submit" class="btn btn-primary">登録</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="scripts/common.js"></script>
+    <script src="scripts/billing.js"></script>
+</body>
+</html>
